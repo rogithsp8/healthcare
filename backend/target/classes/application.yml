@@ -1,0 +1,44 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: healthcare-appointment-system
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/healthcare_appointments?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 052927
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  security:
+    user:
+      name: admin
+      password: admin
+
+# JWT Configuration
+jwt:
+  secret: your_super_secret_jwt_key_here_change_this_in_production
+  expiration: 604800000 # 7 days in milliseconds
+
+# CORS Configuration
+cors:
+  allowed-origins: http://localhost:3000
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+
+# Logging
+logging:
+  level:
+    com.healthcare: DEBUG
+    org.springframework.security: DEBUG

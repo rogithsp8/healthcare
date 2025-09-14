@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Doctors API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background-color: #d4edda; }
+        .error { background-color: #f8d7da; }
+        button { margin: 5px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Test Doctors API</h1>
+    <button onclick="testDoctorsAPI()">Test Get All Doctors</button>
+    <button onclick="testDoctorsTest()">Test Doctors Debug</button>
+    <button onclick="testDoctorUsers()">Check Doctor Users</button>
+    <button onclick="createDoctorProfile()">Create Doctor Profile for User ID 2</button>
+    <div id="results"></div>
+
+    <script>
+        async function testDoctorsAPI() {
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/doctors');
+                const data = await response.json();
+                
+                const div = document.createElement('div');
+                div.className = 'result ' + (data.success ? 'success' : 'error');
+                div.innerHTML = `<h3>Doctors API:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                results.appendChild(div);
+                
+            } catch (error) {
+                const div = document.createElement('div');
+                div.className = 'result error';
+                div.innerHTML = `<h3>Error:</h3><p>${error.message}</p>`;
+                results.appendChild(div);
+            }
+        }
+        
+        async function testDoctorsTest() {
+            try {
+                const response = await fetch('http://localhost:5000/api/doctors/test');
+                const data = await response.json();
+                
+                const div = document.createElement('div');
+                div.className = 'result ' + (data.success ? 'success' : 'error');
+                div.innerHTML = `<h3>Doctors Debug:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                document.getElementById('results').appendChild(div);
+                
+            } catch (error) {
+                const div = document.createElement('div');
+                div.className = 'result error';
+                div.innerHTML = `<h3>Error:</h3><p>${error.message}</p>`;
+                document.getElementById('results').appendChild(div);
+            }
+        }
+        
+        async function testDoctorUsers() {
+            try {
+                const response = await fetch('http://localhost:5000/api/test/doctor-users');
+                const data = await response.json();
+                
+                const div = document.createElement('div');
+                div.className = 'result ' + (data.success ? 'success' : 'error');
+                div.innerHTML = `<h3>Doctor Users:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                document.getElementById('results').appendChild(div);
+                
+            } catch (error) {
+                const div = document.createElement('div');
+                div.className = 'result error';
+                div.innerHTML = `<h3>Error:</h3><p>${error.message}</p>`;
+                document.getElementById('results').appendChild(div);
+            }
+        }
+        
+        async function createDoctorProfile() {
+            try {
+                const response = await fetch('http://localhost:5000/api/test/create-doctor-profile/2', {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                
+                const div = document.createElement('div');
+                div.className = 'result ' + (data.success ? 'success' : 'error');
+                div.innerHTML = `<h3>Create Doctor Profile:</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+                document.getElementById('results').appendChild(div);
+                
+            } catch (error) {
+                const div = document.createElement('div');
+                div.className = 'result error';
+                div.innerHTML = `<h3>Error:</h3><p>${error.message}</p>`;
+                document.getElementById('results').appendChild(div);
+            }
+        }
+    </script>
+</body>
+</html>

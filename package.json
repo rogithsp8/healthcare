@@ -1,0 +1,20 @@
+{
+  "name": "healthcare-appointment-system",
+  "version": "1.0.0",
+  "description": "Healthcare Appointment Management System",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && mvn spring-boot:run",
+    "client": "cd frontend && npm start",
+    "install-all": "npm install && cd frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && mvn spring-boot:run"
+  },
+  "keywords": ["healthcare", "appointment", "management", "react", "nodejs"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
